@@ -8,30 +8,39 @@
   <title>fokus</title>
 </head>
 
-<body style="background-color: gray;">
+<body class="page page--mode-3">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
   <header>
     <h1>
       <img src="/logo.png" alt="Fokus">
     </h1>
   </header>
-  <main>
-    <section aria-label="Banner">
-      <h2>Otimize sua produtividade, <strong>mergulhe no que importa</strong></h2>
+  <main id="main-content">
+    <section aria-label="Banner" class="banner">
+      <h2 class="banner__title">Otimize sua produtividade, <strong class="banner__title--highlight">mergulhe no que importa</strong></h2>
       <img src="/mode-1.png" alt="">
     </section>
-    <section aria-label="Timer">
-      <div role="tablist" aria-label="Tipo de timer">
-        <button type="button" role="tab" aria-selected="true">Foco</button>
-        <button type="button" role="tab" aria-selected="false">Descanso curto</button>
-        <button type="button" role="tab" aria-selected="false">Descanso longo</button>
+    <section aria-label="Timer" class="timer-card">
+      <div role="tablist" aria-label="Tipo de timer" class="timer-card__tabs">
+        <button type="button" class="timer-card__tab timer-card__tab--active" role="tab" aria-selected="true">Foco</button>
+        <button type="button" class="timer-card__tab" role="tab" aria-selected="false">Descanso curto</button>
+        <button type="button" class="timer-card__tab" role="tab" aria-selected="false">Descanso longo</button>
       </div>
-      <span role="timer" aria-live="polite" aria-label="Tempo restante">25:00</span>
-      <label>
-        <input type="checkbox" id="toggle-music"> Música
+      <div class="timer-card__display">
+        <span class="timer-card__time" role="timer" aria-live="polite" aria-label="Tempo restante">25:00</span>
+      </div>
+      <label class="music-toggle">
+        <input class="music-toggle__input" type="checkbox" id="toggle-music"> Música
       </label>
-      <button>Começar</button>
+      <form class="timer-card__form">
+        <button type="button" class="button">
+          <span class="icon icon--play" aria-hidden="true"></span>
+          Começar
+        </button>
+      </form>
     </section>
   </main>
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
