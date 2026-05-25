@@ -1,3 +1,5 @@
 import './style.css'
 import './modules/music.js'
 import './modules/modes.js'
+import './modules/timer.js'
+import './modules/todo-list.js'
