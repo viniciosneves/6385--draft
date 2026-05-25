@@ -8,7 +8,7 @@
   <title>fokus</title>
 </head>
 
-<body class="page page--mode-3">
+<body class="page" data-mode="1">
   <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
   <header>
     <h1>
@@ -22,9 +22,9 @@
     </section>
     <section aria-label="Timer" class="timer-card">
       <div role="tablist" aria-label="Tipo de timer" class="timer-card__tabs">
-        <button type="button" class="timer-card__tab timer-card__tab--active" role="tab" aria-selected="true">Foco</button>
-        <button type="button" class="timer-card__tab" role="tab" aria-selected="false">Descanso curto</button>
-        <button type="button" class="timer-card__tab" role="tab" aria-selected="false">Descanso longo</button>
+        <button type="button" id="focus" class="timer-card__tab timer-card__tab--active" role="tab" aria-selected="true" data-mode="1" disabled>Foco</button>
+        <button type="button" id="short-break" class="timer-card__tab" role="tab" aria-selected="false" data-mode="2">Descanso curto</button>
+        <button type="button" id="long-break" class="timer-card__tab" role="tab" aria-selected="false" data-mode="3">Descanso longo</button>
       </div>
       <div class="timer-card__display">
         <span class="timer-card__time" role="timer" aria-live="polite" aria-label="Tempo restante">25:00</span>
