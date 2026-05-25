@@ -5,6 +5,12 @@ const FOCUS_TIME = 25
 const SHORT_BREAK_TIME = 5
 const LONG_BREAK_TIME = 15
 
+const modeTimes = {
+  '1': FOCUS_TIME,
+  '2': SHORT_BREAK_TIME,
+  '3': LONG_BREAK_TIME,
+}
+
 function formatTime(minutes) {
   const date = new Date(minutes * 60 * 1000)
   return date.toLocaleTimeString('pt-BR', {
@@ -14,4 +20,9 @@ function formatTime(minutes) {
   })
 }
 
-timeDisplay.textContent = formatTime(FOCUS_TIME)
+resetTimer('1')
+
+export function resetTimer(mode) {
+  const minutes = modeTimes[mode]
+  timeDisplay.textContent = formatTime(minutes)
+}

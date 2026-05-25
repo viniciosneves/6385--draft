@@ -1,3 +1,5 @@
+import { resetTimer } from './timer.js'
+
 const focusButton = document.querySelector('#focus')
 const shortBreakButton = document.querySelector('#short-break')
 const longBreakButton = document.querySelector('#long-break')
@@ -42,6 +44,8 @@ function changeMode(event) {
   const content = modesContent[mode]
   bannerTitleText.textContent = content.title
   bannerTitleHighlight.textContent = content.highlight
+
+  resetTimer(mode)
 }
 
 focusButton.addEventListener('click', changeMode)
