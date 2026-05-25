@@ -5,4 +5,17 @@ const addTaskButton = document.querySelector('.add-task-button')
 
 const tasks = []
 
-console.log(taskForm, taskInput, taskList, addTaskButton)
+taskForm.addEventListener('submit', (e) => {
+  e.preventDefault()
+
+    const formData = new FormData(taskForm)
+    const task = {
+        id: Date.now(),
+        description: formData.get('task'),
+        completed: false
+    }
+    tasks.push(task)
+    taskForm.reset()
+
+    console.log(tasks)
+})
