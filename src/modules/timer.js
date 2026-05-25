@@ -30,9 +30,20 @@ function toggleStartButton() {
   startButton.lastChild.textContent = isRunning ? ' Pausar' : ' Começar'
 }
 
-startButton.addEventListener('click', toggleStartButton)
+startButton.addEventListener('click', () => {
+  toggleStartButton() 
+  handleTimer()
+})
 
 resetTimer('1')
+
+function handleTimer() {
+  let seconds  = 0
+  setInterval(() => {
+    console.log('Contando...', seconds)
+    seconds++
+  }, 1000)
+}
 
 export function resetTimer(mode) {
   const minutes = modeTimes[mode]
