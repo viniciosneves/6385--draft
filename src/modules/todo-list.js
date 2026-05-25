@@ -3,7 +3,57 @@ const taskInput = document.querySelector('#task-input')
 const taskList = document.querySelector('.task-list')
 const addTaskButton = document.querySelector('.add-task-button')
 
-const tasks = []
+const tasks = [
+    { id: 1, description: 'Tarefa concluída', completed: true },
+    { id: 2, description: 'Tarefa pendente', completed: false },
+    { id: 3, description: 'Tarefa pendente', completed: false }
+]
+
+function createTaskElement(task) {
+    const item = document.createElement('li')
+    item.classList.add('task-list__item')
+    if (task.completed) {
+        item.classList.add('task-list__item--complete')
+    }
+
+    const statusButton = document.createElement('button')
+    statusButton.type = 'button'
+    statusButton.classList.add('task-list__status')
+    statusButton.setAttribute('aria-pressed', task.completed)
+    statusButton.setAttribute(
+        'aria-label',
+        task.completed ? 'Marcar tarefa como pendente' : 'Marcar tarefa como concluída'
+    )
+
+    const statusIcon = document.createElement('img')
+    statusIcon.src = task.completed ? '/icons/check_circle.svg' : '/icons/check_circle_pending.svg'
+    statusIcon.alt = ''
+
+    const description = document.createElement('p')
+    description.classList.add('task-list__description')
+    description.textContent = task.description
+
+    const editButton = document.createElement('button')
+    editButton.type = 'button'
+    editButton.classList.add('task-list__edit')
+    editButton.setAttribute('aria-label', 'Editar tarefa')
+
+    const editIcon = document.createElement('span')
+    editIcon.classList.add('icon', 'icon--edit', 'icon--lg')
+    editIcon.setAttribute('aria-hidden', 'true')
+
+    statusButton.appendChild(statusIcon)
+    editButton.appendChild(editIcon)
+    item.appendChild(statusButton)
+    item.appendChild(description)
+    item.appendChild(editButton)
+
+    console.log(item)
+
+    taskList.appendChild(item)
+}
+
+tasks.forEach((task) => createTaskElement(task))
 
 taskForm.addEventListener('submit', (e) => {
   e.preventDefault()
@@ -17,13 +67,6 @@ taskForm.addEventListener('submit', (e) => {
     tasks.push(task)
     renderTask(task)
     taskForm.reset()
-})
-
-const editButtons = document.querySelectorAll('.task-list__edit')
-editButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        console.log(button)
-    })
 })
 
 function renderTask(task) {
