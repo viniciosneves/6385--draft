@@ -1,6 +1,7 @@
 const timeDisplay = document.querySelector('.timer-card__time')
 const startButton = document.querySelector('.timer-card__form .button')
 const startButtonIcon = startButton.querySelector('.icon')
+const audio = new Audio('/sounds/ta-da.mp3')
 
 const FOCUS_TIME = 25
 const SHORT_BREAK_TIME = 5
@@ -17,6 +18,7 @@ const modeTimes = {
 
 let intervalId = null
 let remainingSeconds = 0
+let currentMode = '1'
 
 function formatTime(seconds) {
   const date = new Date(seconds * 1000)
@@ -32,6 +34,10 @@ function startTimer() {
   intervalId = setInterval(() => {
     remainingSeconds--
     timeDisplay.textContent = formatTime(remainingSeconds)
+    if (remainingSeconds <= 0) {
+      audio.play()
+      resetTimer(currentMode)
+    }
   }, 1000)
   startButtonIcon.classList.replace('icon--play', 'icon--pause')
   startButton.lastChild.textContent = ' Pausar'
@@ -53,6 +59,7 @@ startButton.addEventListener('click', () => {
 })
 
 export function resetTimer(mode) {
+  pauseTimer()
   remainingSeconds = modeTimes[mode]
   timeDisplay.textContent = formatTime(remainingSeconds)
 }
