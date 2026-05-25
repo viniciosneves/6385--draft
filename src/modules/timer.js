@@ -12,7 +12,7 @@ const modeTimes = {
   '3': LONG_BREAK_TIME,
 }
 
-let isRunning = false
+let intervalId = null
 
 function formatTime(minutes) {
   const date = new Date(minutes * 60 * 1000)
@@ -23,29 +23,32 @@ function formatTime(minutes) {
   })
 }
 
-function toggleStartButton() {
-  isRunning = !isRunning
-  startButtonIcon.classList.toggle('icon--play', !isRunning)
-  startButtonIcon.classList.toggle('icon--pause', isRunning)
-  startButton.lastChild.textContent = isRunning ? ' Pausar' : ' Começar'
+function startTimer() {
+  intervalId = setInterval(() => {
+    console.log('Contando...')
+  }, 1000)
+  startButtonIcon.classList.replace('icon--play', 'icon--pause')
+  startButton.lastChild.textContent = ' Pausar'
+}
+
+function pauseTimer() {
+  clearInterval(intervalId)
+  intervalId = null
+  startButtonIcon.classList.replace('icon--pause', 'icon--play')
+  startButton.lastChild.textContent = ' Começar'
 }
 
 startButton.addEventListener('click', () => {
-  toggleStartButton() 
-  handleTimer()
+  if (intervalId) {
+    pauseTimer()
+  } else {
+    startTimer()
+  }
 })
-
-resetTimer('1')
-
-function handleTimer() {
-  let seconds  = 0
-  setInterval(() => {
-    console.log('Contando...', seconds)
-    seconds++
-  }, 1000)
-}
 
 export function resetTimer(mode) {
   const minutes = modeTimes[mode]
   timeDisplay.textContent = formatTime(minutes)
 }
+
+resetTimer('1')
