@@ -2,8 +2,11 @@ const taskForm = document.querySelector('.task-form')
 const taskInput = document.querySelector('#task-input')
 const taskList = document.querySelector('.task-list')
 const addTaskButton = document.querySelector('.add-task-button')
+const taskMenu = document.querySelector('.task-menu')
+const clearCompletedButton = document.querySelector('#clear-completed')
+const clearAllButton = document.querySelector('#clear-all')
 
-const tasks = [
+let tasks = [
     { id: 1, description: 'Tarefa concluída', completed: true },
     { id: 2, description: 'Tarefa pendente', completed: false },
     { id: 3, description: 'Tarefa pendente', completed: false }
@@ -86,3 +89,15 @@ function renderTask(task) {
         </li>
     `
 }
+
+clearCompletedButton.addEventListener('click', () => {
+    tasks = tasks.filter((task) => !task.completed)
+    taskList.querySelectorAll('.task-list__item--complete').forEach((item) => item.remove())
+    taskMenu.open = false
+})
+
+clearAllButton.addEventListener('click', () => {
+    tasks = []
+    taskList.innerHTML = ''
+    taskMenu.open = false
+})
