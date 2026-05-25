@@ -5,6 +5,9 @@ const startButtonIcon = startButton.querySelector('.icon')
 const FOCUS_TIME = 25
 const SHORT_BREAK_TIME = 5
 const LONG_BREAK_TIME = 15
+// const FOCUS_TIME = 25 * 60
+// const SHORT_BREAK_TIME = 5 * 60
+// const LONG_BREAK_TIME = 15 * 60
 
 const modeTimes = {
   '1': FOCUS_TIME,
@@ -13,9 +16,11 @@ const modeTimes = {
 }
 
 let intervalId = null
+let remainingSeconds = 0
 
-function formatTime(minutes) {
-  const date = new Date(minutes * 60 * 1000)
+function formatTime(seconds) {
+  const date = new Date(seconds * 1000)
+  console.log(date.toLocaleDateString('pt-BR'), date.toLocaleTimeString('pt-BR'))
   return date.toLocaleTimeString('pt-BR', {
     minute: '2-digit',
     second: '2-digit',
@@ -25,7 +30,8 @@ function formatTime(minutes) {
 
 function startTimer() {
   intervalId = setInterval(() => {
-    console.log('Contando...')
+    remainingSeconds--
+    timeDisplay.textContent = formatTime(remainingSeconds)
   }, 1000)
   startButtonIcon.classList.replace('icon--play', 'icon--pause')
   startButton.lastChild.textContent = ' Pausar'
@@ -47,8 +53,8 @@ startButton.addEventListener('click', () => {
 })
 
 export function resetTimer(mode) {
-  const minutes = modeTimes[mode]
-  timeDisplay.textContent = formatTime(minutes)
+  remainingSeconds = modeTimes[mode]
+  timeDisplay.textContent = formatTime(remainingSeconds)
 }
 
 resetTimer('1')
