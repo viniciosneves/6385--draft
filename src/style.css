@@ -315,6 +315,11 @@ main {
           mask-image: url('/icons/play_arrow.svg');
 }
 
+.icon--pause {
+  -webkit-mask-image: url('/icons/pause.svg');
+          mask-image: url('/icons/pause.svg');
+}
+
 .icon--save {
   -webkit-mask-image: url('/icons/save.svg');
           mask-image: url('/icons/save.svg');
