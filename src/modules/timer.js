@@ -21,8 +21,10 @@ let remainingSeconds = 0
 let currentMode = '1'
 
 function formatTime(seconds) {
+  console.group('Timer')
   const date = new Date(seconds * 1000)
   console.log(date.toLocaleDateString('pt-BR'), date.toLocaleTimeString('pt-BR'))
+  console.groupEnd()
   return date.toLocaleTimeString('pt-BR', {
     minute: '2-digit',
     second: '2-digit',

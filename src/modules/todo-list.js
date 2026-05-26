@@ -127,12 +127,17 @@ function createTaskElement(task) {
 }
 
 function renderTasks() {
+    console.group('Task list')
+    console.time('render')
     saveTasks()
     taskList.innerHTML = ''
     tasks.forEach((task) => {
         const item = createTaskElement(task)
         taskList.appendChild(item)
     })
+    console.table(tasks)
+    console.timeEnd('render')
+    console.groupEnd()
 }
 
 renderTasks()
