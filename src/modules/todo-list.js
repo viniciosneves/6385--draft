@@ -1,4 +1,4 @@
-import { getTasks } from './tasks-api.js'
+import { getTasks, createTask } from './tasks-api.js'
 
 const taskForm = document.querySelector('.task-form')
 const taskInput = document.querySelector('#task-input')
@@ -148,7 +148,7 @@ async function loadTasks() {
 
 loadTasks()
 
-taskForm.addEventListener('submit', (e) => {
+taskForm.addEventListener('submit', async (e) => {
     e.preventDefault()
 
     const formData = new FormData(taskForm)
@@ -156,16 +156,15 @@ taskForm.addEventListener('submit', (e) => {
 
     if (editingTask) {
         editingTask.description = description
+        resetFormState()
+        renderTasks()
+        taskForm.reset()
+        toggleForm()
     } else {
-        tasks.push({
-            id: Date.now(),
-            description,
-            completed: false
-        })
+        await createTask(description)
+        resetFormState()
+        await loadTasks()
+        taskForm.reset()
+        toggleForm()
     }
-
-    resetFormState()
-    renderTasks()
-    taskForm.reset()
-    toggleForm()
 })
