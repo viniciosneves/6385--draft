@@ -3,38 +3,82 @@ const taskInput = document.querySelector('#task-input')
 const taskList = document.querySelector('.task-list')
 const addTaskButton = document.querySelector('.add-task-button')
 const taskMenu = document.querySelector('.task-menu')
-const clearCompletedButton = document.querySelector('#clear-completed')
-const clearAllButton = document.querySelector('#clear-all')
-const cancelButton = document.querySelector('.task-form button[type="reset"]')
 const taskFormLabel = document.querySelector('.task-form__label')
 const deleteButton = document.querySelector('#delete-task')
+
+let tasks = JSON.parse(localStorage.getItem('tasks')) || []
+let editingTask = null
+
+function saveTasks() {
+    localStorage.setItem('tasks', JSON.stringify(tasks))
+}
 
 function toggleForm() {
     taskForm.hidden = !taskForm.hidden
     addTaskButton.hidden = !taskForm.hidden
 }
 
-addTaskButton.addEventListener('click', toggleForm)
-
-cancelButton.addEventListener('click', () => {
-    taskForm.reset()
-    resetFormState()
-    toggleForm()
-})
-
-let tasks = JSON.parse(localStorage.getItem('tasks')) || []
-
-function saveTasks() {
-    localStorage.setItem('tasks', JSON.stringify(tasks))
-}
-
-let editingTask = null
-
 function resetFormState() {
     editingTask = null
     taskFormLabel.textContent = 'Adicionando tarefa'
     deleteButton.hidden = true
 }
+
+function findTask(trigger) {
+    const id = Number(trigger.dataset.taskId)
+    return tasks.find((task) => task.id === id)
+}
+
+const actions = {
+    'open-form': () => {
+        toggleForm()
+    },
+    'cancel-form': () => {
+        taskForm.reset()
+        resetFormState()
+        toggleForm()
+    },
+    'delete-task': () => {
+        tasks = tasks.filter((task) => task !== editingTask)
+        resetFormState()
+        renderTasks()
+        taskForm.reset()
+        toggleForm()
+    },
+    'clear-completed': () => {
+        tasks = tasks.filter((task) => !task.completed)
+        renderTasks()
+        taskMenu.open = false
+    },
+    'clear-all': () => {
+        tasks = []
+        renderTasks()
+        taskMenu.open = false
+    },
+    'toggle-task': (trigger) => {
+        const task = findTask(trigger)
+        task.completed = !task.completed
+        renderTasks()
+    },
+    'edit-task': (trigger) => {
+        const task = findTask(trigger)
+        editingTask = task
+        taskInput.value = task.description
+        taskFormLabel.textContent = 'Editando tarefa'
+        deleteButton.hidden = false
+        if (taskForm.hidden) {
+            toggleForm()
+        }
+    }
+}
+
+document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-action]')
+    if (!trigger) return
+    const handler = actions[trigger.dataset.action]
+    if (!handler) return
+    handler(trigger)
+})
 
 function createTaskElement(task) {
     const item = document.createElement('li')
@@ -46,15 +90,13 @@ function createTaskElement(task) {
     const statusButton = document.createElement('button')
     statusButton.type = 'button'
     statusButton.classList.add('task-list__status')
+    statusButton.dataset.action = 'toggle-task'
+    statusButton.dataset.taskId = task.id
     statusButton.setAttribute('aria-pressed', task.completed)
     statusButton.setAttribute(
         'aria-label',
         task.completed ? 'Marcar tarefa como pendente' : 'Marcar tarefa como concluída'
     )
-    statusButton.addEventListener('click', () => {
-        task.completed = !task.completed
-        renderTasks()
-    })
 
     const statusIcon = document.createElement('img')
     statusIcon.src = task.completed ? '/icons/check_circle.svg' : '/icons/check_circle_pending.svg'
@@ -67,16 +109,9 @@ function createTaskElement(task) {
     const editButton = document.createElement('button')
     editButton.type = 'button'
     editButton.classList.add('task-list__edit')
+    editButton.dataset.action = 'edit-task'
+    editButton.dataset.taskId = task.id
     editButton.setAttribute('aria-label', 'Editar tarefa')
-    editButton.addEventListener('click', () => {
-        editingTask = task
-        taskInput.value = task.description
-        taskFormLabel.textContent = 'Editando tarefa'
-        deleteButton.hidden = false
-        if (taskForm.hidden) {
-            toggleForm()
-        }
-    })
 
     const editIcon = document.createElement('span')
     editIcon.classList.add('icon', 'icon--edit', 'icon--lg')
@@ -122,24 +157,4 @@ taskForm.addEventListener('submit', (e) => {
     renderTasks()
     taskForm.reset()
     toggleForm()
-})
-
-deleteButton.addEventListener('click', () => {
-    tasks = tasks.filter((task) => task !== editingTask)
-    resetFormState()
-    renderTasks()
-    taskForm.reset()
-    toggleForm()
-})
-
-clearCompletedButton.addEventListener('click', () => {
-    tasks = tasks.filter((task) => !task.completed)
-    renderTasks()
-    taskMenu.open = false
-})
-
-clearAllButton.addEventListener('click', () => {
-    tasks = []
-    renderTasks()
-    taskMenu.open = false
 })

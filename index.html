@@ -59,13 +59,13 @@
           </summary>
           <ul class="task-menu__list" role="menu">
             <li class="task-menu__item" role="none">
-              <button type="button" id="clear-completed" class="task-menu__button" role="menuitem">
+              <button type="button" id="clear-completed" class="task-menu__button" role="menuitem" data-action="clear-completed">
                 <span class="icon icon--check icon--md" aria-hidden="true"></span>
                 Limpar tarefas concluídas
               </button>
             </li>
             <li class="task-menu__item" role="none">
-              <button type="button" id="clear-all" class="task-menu__button" role="menuitem">
+              <button type="button" id="clear-all" class="task-menu__button" role="menuitem" data-action="clear-all">
                 <span class="icon icon--delete icon--md" aria-hidden="true"></span>
                 Limpar todas as tarefas
               </button>
@@ -83,12 +83,12 @@
         <textarea class="task-form__textarea" id="task-input" name="task" required
           placeholder="No que você está trabalhando?"></textarea>
         <div class="task-form__footer">
-          <button type="button" id="delete-task" class="task-form__button" hidden>
+          <button type="button" id="delete-task" class="task-form__button" hidden data-action="delete-task">
             <span class="icon icon--delete icon--sm" aria-hidden="true"></span>
             Deletar
           </button>
           <span class="task-form__spacer"></span>
-          <button type="reset" class="task-form__button">
+          <button type="button" class="task-form__button" data-action="cancel-form">
             <span class="icon icon--close icon--sm" aria-hidden="true"></span>
             Cancelar
           </button>
@@ -99,7 +99,7 @@
         </div>
       </form>
 
-      <button type="button" class="add-task-button">
+      <button type="button" class="add-task-button" data-action="open-form">
         <span class="icon icon--add add-task-button__icon" aria-hidden="true"></span>
         Adicionar nova tarefa
       </button>
