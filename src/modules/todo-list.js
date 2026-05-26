@@ -7,6 +7,7 @@ const clearCompletedButton = document.querySelector('#clear-completed')
 const clearAllButton = document.querySelector('#clear-all')
 const cancelButton = document.querySelector('.task-form button[type="reset"]')
 const taskFormLabel = document.querySelector('.task-form__label')
+const deleteButton = document.querySelector('#delete-task')
 
 function toggleForm() {
     taskForm.hidden = !taskForm.hidden
@@ -32,6 +33,7 @@ let editingTask = null
 function resetFormState() {
     editingTask = null
     taskFormLabel.textContent = 'Adicionando tarefa'
+    deleteButton.hidden = true
 }
 
 function createTaskElement(task) {
@@ -70,6 +72,7 @@ function createTaskElement(task) {
         editingTask = task
         taskInput.value = task.description
         taskFormLabel.textContent = 'Editando tarefa'
+        deleteButton.hidden = false
         if (taskForm.hidden) {
             toggleForm()
         }
@@ -114,6 +117,14 @@ taskForm.addEventListener('submit', (e) => {
         })
     }
 
+    resetFormState()
+    renderTasks()
+    taskForm.reset()
+    toggleForm()
+})
+
+deleteButton.addEventListener('click', () => {
+    tasks = tasks.filter((task) => task !== editingTask)
     resetFormState()
     renderTasks()
     taskForm.reset()

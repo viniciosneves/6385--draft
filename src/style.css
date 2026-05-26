@@ -562,7 +562,7 @@ main {
   flex-grow: 1;
 }
 
-.task-form__button {
+.task-form__button:not([hidden]) {
   border: none;
   background-color: transparent;
   cursor: pointer;
