@@ -133,6 +133,7 @@ function renderTasks() {
     taskList.innerHTML = ''
     tasks.forEach((task) => {
         const item = createTaskElement(task)
+        debugger
         taskList.appendChild(item)
     })
     console.table(tasks)
