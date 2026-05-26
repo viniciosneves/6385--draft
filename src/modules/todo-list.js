@@ -5,6 +5,19 @@ const addTaskButton = document.querySelector('.add-task-button')
 const taskMenu = document.querySelector('.task-menu')
 const clearCompletedButton = document.querySelector('#clear-completed')
 const clearAllButton = document.querySelector('#clear-all')
+const cancelButton = document.querySelector('.task-form button[type="reset"]')
+
+function toggleForm() {
+    taskForm.hidden = !taskForm.hidden
+    addTaskButton.hidden = !taskForm.hidden
+}
+
+addTaskButton.addEventListener('click', toggleForm)
+
+cancelButton.addEventListener('click', () => {
+    taskForm.reset()
+    toggleForm()
+})
 
 let tasks = [
     { id: 1, description: 'Tarefa concluída', completed: true },
@@ -70,6 +83,7 @@ taskForm.addEventListener('submit', (e) => {
     tasks.push(task)
     renderTask(task)
     taskForm.reset()
+    toggleForm()
 })
 
 function renderTask(task) {

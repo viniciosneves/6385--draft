@@ -584,7 +584,7 @@ main {
 }
 
 /* Add task button (secondary) */
-.add-task-button {
+.add-task-button:not([hidden]) {
   width: 100%;
   margin-top: 40px;
   padding: 18px;
