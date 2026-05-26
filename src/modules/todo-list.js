@@ -1,4 +1,4 @@
-import { getTasks, createTask, updateTask } from './tasks-api.js'
+import { getTasks, createTask, updateTask, deleteTask } from './tasks-api.js'
 
 const taskForm = document.querySelector('.task-form')
 const taskInput = document.querySelector('#task-input')
@@ -10,10 +10,6 @@ const deleteButton = document.querySelector('#delete-task')
 
 let tasks = []
 let editingTask = null
-
-function saveTasks() {
-    localStorage.setItem('tasks', JSON.stringify(tasks))
-}
 
 function toggleForm() {
     taskForm.hidden = !taskForm.hidden
@@ -40,21 +36,22 @@ const actions = {
         resetFormState()
         toggleForm()
     },
-    'delete-task': () => {
-        tasks = tasks.filter((task) => task !== editingTask)
+    'delete-task': async () => {
+        await deleteTask(editingTask.id)
         resetFormState()
-        renderTasks()
+        await loadTasks()
         taskForm.reset()
         toggleForm()
     },
-    'clear-completed': () => {
-        tasks = tasks.filter((task) => !task.completed)
-        renderTasks()
+    'clear-completed': async () => {
+        const completed = tasks.filter((task) => task.completed)
+        await Promise.all(completed.map((task) => deleteTask(task.id)))
+        await loadTasks()
         taskMenu.open = false
     },
-    'clear-all': () => {
-        tasks = []
-        renderTasks()
+    'clear-all': async () => {
+        await Promise.all(tasks.map((task) => deleteTask(task.id)))
+        await loadTasks()
         taskMenu.open = false
     },
     'toggle-task': async (trigger) => {

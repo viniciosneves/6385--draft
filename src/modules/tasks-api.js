@@ -22,3 +22,7 @@ export async function updateTask(id, data) {
     })
     return response.json()
 }
+
+export async function deleteTask(id) {
+    await fetch(`${API_URL}/${id}`, { method: 'DELETE' })
+}
