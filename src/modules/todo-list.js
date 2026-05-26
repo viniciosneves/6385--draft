@@ -1,4 +1,4 @@
-import { getTasks, createTask } from './tasks-api.js'
+import { getTasks, createTask, updateTask } from './tasks-api.js'
 
 const taskForm = document.querySelector('.task-form')
 const taskInput = document.querySelector('#task-input')
@@ -57,10 +57,10 @@ const actions = {
         renderTasks()
         taskMenu.open = false
     },
-    'toggle-task': (trigger) => {
+    'toggle-task': async (trigger) => {
         const task = findTask(trigger)
-        task.completed = !task.completed
-        renderTasks()
+        await updateTask(task.id, { completed: !task.completed })
+        await loadTasks()
     },
     'edit-task': (trigger) => {
         const task = findTask(trigger)
@@ -155,9 +155,9 @@ taskForm.addEventListener('submit', async (e) => {
     const description = formData.get('task')
 
     if (editingTask) {
-        editingTask.description = description
+        await updateTask(editingTask.id, { description })
         resetFormState()
-        renderTasks()
+        await loadTasks()
         taskForm.reset()
         toggleForm()
     } else {
