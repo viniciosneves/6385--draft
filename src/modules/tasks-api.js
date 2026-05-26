@@ -2,6 +2,7 @@ const API_URL = 'http://localhost:4242/tasks'
 
 export async function getTasks() {
     const response = await fetch(API_URL)
+    if (!response.ok) throw new Error(`Erro ao carregar tarefas: ${response.status}`)
     return response.json()
 }
 

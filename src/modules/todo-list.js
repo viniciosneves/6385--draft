@@ -126,16 +126,11 @@ function createTaskElement(task) {
 }
 
 function renderTasks() {
-    console.group('Task list')
-    console.time('render')
     taskList.innerHTML = ''
     tasks.forEach((task) => {
         const item = createTaskElement(task)
         taskList.appendChild(item)
     })
-    console.table(tasks)
-    console.timeEnd('render')
-    console.groupEnd()
 }
 
 function setLoading(isLoading) {
@@ -147,6 +142,8 @@ async function loadTasks() {
     try {
         tasks = await getTasks()
         renderTasks()
+    } catch (error) {
+        alert(error.message)
     } finally {
         setLoading(false)
     }
