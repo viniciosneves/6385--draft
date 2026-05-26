@@ -1,3 +1,5 @@
+import { getTasks } from './tasks-api.js'
+
 const taskForm = document.querySelector('.task-form')
 const taskInput = document.querySelector('#task-input')
 const taskList = document.querySelector('.task-list')
@@ -6,7 +8,7 @@ const taskMenu = document.querySelector('.task-menu')
 const taskFormLabel = document.querySelector('.task-form__label')
 const deleteButton = document.querySelector('#delete-task')
 
-let tasks = JSON.parse(localStorage.getItem('tasks')) || []
+let tasks = []
 let editingTask = null
 
 function saveTasks() {
@@ -129,7 +131,6 @@ function createTaskElement(task) {
 function renderTasks() {
     console.group('Task list')
     console.time('render')
-    saveTasks()
     taskList.innerHTML = ''
     tasks.forEach((task) => {
         const item = createTaskElement(task)
@@ -140,7 +141,12 @@ function renderTasks() {
     console.groupEnd()
 }
 
-renderTasks()
+async function loadTasks() {
+    tasks = await getTasks()
+    renderTasks()
+}
+
+loadTasks()
 
 taskForm.addEventListener('submit', (e) => {
     e.preventDefault()
