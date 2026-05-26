@@ -6,6 +6,7 @@ const taskMenu = document.querySelector('.task-menu')
 const clearCompletedButton = document.querySelector('#clear-completed')
 const clearAllButton = document.querySelector('#clear-all')
 const cancelButton = document.querySelector('.task-form button[type="reset"]')
+const taskFormLabel = document.querySelector('.task-form__label')
 
 function toggleForm() {
     taskForm.hidden = !taskForm.hidden
@@ -16,6 +17,7 @@ addTaskButton.addEventListener('click', toggleForm)
 
 cancelButton.addEventListener('click', () => {
     taskForm.reset()
+    resetFormState()
     toggleForm()
 })
 
@@ -24,6 +26,13 @@ let tasks = [
     { id: 2, description: 'Tarefa pendente', completed: false },
     { id: 3, description: 'Tarefa pendente', completed: false }
 ]
+
+let editingTask = null
+
+function resetFormState() {
+    editingTask = null
+    taskFormLabel.textContent = 'Adicionando tarefa'
+}
 
 function createTaskElement(task) {
     const item = document.createElement('li')
@@ -57,6 +66,14 @@ function createTaskElement(task) {
     editButton.type = 'button'
     editButton.classList.add('task-list__edit')
     editButton.setAttribute('aria-label', 'Editar tarefa')
+    editButton.addEventListener('click', () => {
+        editingTask = task
+        taskInput.value = task.description
+        taskFormLabel.textContent = 'Editando tarefa'
+        if (taskForm.hidden) {
+            toggleForm()
+        }
+    })
 
     const editIcon = document.createElement('span')
     editIcon.classList.add('icon', 'icon--edit', 'icon--lg')
@@ -82,15 +99,22 @@ function renderTasks() {
 renderTasks()
 
 taskForm.addEventListener('submit', (e) => {
-  e.preventDefault()
+    e.preventDefault()
 
     const formData = new FormData(taskForm)
-    const task = {
-        id: Date.now(),
-        description: formData.get('task'),
-        completed: false
+    const description = formData.get('task')
+
+    if (editingTask) {
+        editingTask.description = description
+    } else {
+        tasks.push({
+            id: Date.now(),
+            description,
+            completed: false
+        })
     }
-    tasks.push(task)
+
+    resetFormState()
     renderTasks()
     taskForm.reset()
     toggleForm()
