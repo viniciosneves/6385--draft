@@ -138,9 +138,18 @@ function renderTasks() {
     console.groupEnd()
 }
 
+function setLoading(isLoading) {
+    addTaskButton.disabled = isLoading
+}
+
 async function loadTasks() {
-    tasks = await getTasks()
-    renderTasks()
+    setLoading(true)
+    try {
+        tasks = await getTasks()
+        renderTasks()
+    } finally {
+        setLoading(false)
+    }
 }
 
 loadTasks()
