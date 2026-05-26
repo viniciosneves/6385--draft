@@ -22,11 +22,11 @@ cancelButton.addEventListener('click', () => {
     toggleForm()
 })
 
-let tasks = [
-    { id: 1, description: 'Tarefa concluída', completed: true },
-    { id: 2, description: 'Tarefa pendente', completed: false },
-    { id: 3, description: 'Tarefa pendente', completed: false }
-]
+let tasks = JSON.parse(localStorage.getItem('tasks')) || []
+
+function saveTasks() {
+    localStorage.setItem('tasks', JSON.stringify(tasks))
+}
 
 let editingTask = null
 
@@ -92,6 +92,7 @@ function createTaskElement(task) {
 }
 
 function renderTasks() {
+    saveTasks()
     taskList.innerHTML = ''
     tasks.forEach((task) => {
         const item = createTaskElement(task)
